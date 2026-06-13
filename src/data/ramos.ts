@@ -15,7 +15,7 @@ export interface Ramo {
 
 export const RAMOS: Ramo[] = [
 
-  // ─── Muestras (sin foto real aún) ─────────────────────────────────────────
+  // ─── Muestras — foto placeholder SVG (pendiente foto real) ───────────────
 
   {
     id: "girasoles-sencillo",
@@ -98,7 +98,8 @@ export const RAMOS: Ramo[] = [
     imagen: "/ramos/rincon-eventos.svg",
   },
 
-  // ─── Productos reales ──────────────────────────────────────────────────────
+  // ─── Productos con foto real ──────────────────────────────────────────────
+  // Pendientes de asignar: Ramo5.jpg y Ramo7.jpg (esperando definición de producto)
 
   {
     id: "luz-de-verano",
