@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { NOMBRE_NEGOCIO } from "@/config";
 
 const enlaces = [
@@ -14,6 +15,7 @@ const enlaces = [
 
 export default function Navbar() {
   const [abierto, setAbierto] = useState(false);
+  const pathname = usePathname();
 
   return (
     <header className="sticky top-0 z-50 border-b border-marfil bg-crema/90 backdrop-blur">
@@ -31,7 +33,11 @@ export default function Navbar() {
             <li key={enlace.href}>
               <Link
                 href={enlace.href}
-                className="text-sm tracking-wide text-piedra transition-colors hover:text-acento"
+                className={`text-sm tracking-wide transition-colors hover:text-acento ${
+                  pathname === enlace.href
+                    ? "font-medium text-acento"
+                    : "text-piedra"
+                }`}
               >
                 {enlace.etiqueta}
               </Link>
@@ -61,7 +67,11 @@ export default function Navbar() {
             <li key={enlace.href}>
               <Link
                 href={enlace.href}
-                className="block py-3 text-sm tracking-wide text-piedra transition-colors hover:text-acento"
+                className={`block py-3 text-sm tracking-wide transition-colors hover:text-acento ${
+                  pathname === enlace.href
+                    ? "font-medium text-acento"
+                    : "text-piedra"
+                }`}
                 onClick={() => setAbierto(false)}
               >
                 {enlace.etiqueta}

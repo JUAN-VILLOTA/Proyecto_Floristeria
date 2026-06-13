@@ -159,7 +159,10 @@ export default function PaginaConfigurador() {
 
       {/* Resultados */}
       {rangoId && ocasion && (
-        <section className="mt-16 border-t border-marfil pt-12">
+        <section
+          key={`${rangoId}-${ocasion}`}
+          className="mt-16 border-t border-marfil pt-12 animate-[fade-up_0.45s_ease-out]"
+        >
           {resultados.length > 0 ? (
             <>
               <h2 className="text-center font-display text-4xl text-tinta">
