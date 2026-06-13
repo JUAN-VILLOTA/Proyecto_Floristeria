@@ -10,6 +10,7 @@ const enlaces = [
   { href: "/configurador", etiqueta: "Configurador" },
   { href: "/galeria", etiqueta: "Galería" },
   { href: "/eventos", etiqueta: "Eventos" },
+  { href: "/funebres", etiqueta: "Fúnebres" },
   { href: "/historia", etiqueta: "Historia" },
 ];
 

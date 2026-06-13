@@ -97,6 +97,26 @@ export const RAMOS: Ramo[] = [
     incluye: "Arreglo decorativo para recepción: rosas, clavel verde y velo de novia en jarrón de vidrio.",
     imagen: "/ramos/rincon-eventos.svg",
   },
+  {
+    id: "serenidad-blanca",
+    nombre: "Serenidad Blanca",
+    ocasion: "condolencias",
+    estilo: "clásico",
+    colores: ["blanco", "verde"],
+    precio: 90_000,
+    incluye: "Corona de lirios blancos, crisantemos y follaje de ruscus sobre base floral. Entrega coordinada directamente con la familia.",
+    imagen: "/ramos/orquideas-elegante.svg",
+  },
+  {
+    id: "jardin-de-paz",
+    nombre: "Jardín de Paz",
+    ocasion: "condolencias",
+    estilo: "campestre",
+    colores: ["blanco", "verde", "rosado"],
+    precio: 55_000,
+    incluye: "Canasto fúnebre con flores blancas y rosadas, follaje natural y musgo. Arreglo sobrio y cálido para acompañar con respeto.",
+    imagen: "/ramos/rosas-docena.svg",
+  },
 
   // ─── Productos con foto real ──────────────────────────────────────────────
   // Pendientes de asignar: Ramo5.jpg y Ramo7.jpg (esperando definición de producto)
