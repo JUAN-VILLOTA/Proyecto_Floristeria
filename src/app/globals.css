@@ -86,6 +86,35 @@ body {
   animation-delay: var(--petalo-retraso, 0s);
 }
 
+/* Variante de un solo ciclo: lluvia breve al abrir el modal de un ramo. */
+@keyframes caer-petalo-modal {
+  0% {
+    transform: translate3d(0, -12%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: var(--petalo-opacidad, 0.7);
+  }
+  100% {
+    transform: translate3d(var(--petalo-deriva, 12px), 420px, 0) rotate(300deg);
+    opacity: 0;
+  }
+}
+
+.petalo-modal {
+  position: absolute;
+  top: 0;
+  border-radius: 50% 0 50% 0;
+  background: linear-gradient(
+    135deg,
+    var(--color-acento-claro),
+    var(--color-acento)
+  );
+  will-change: transform, opacity;
+  animation: caer-petalo-modal 2.4s ease-in forwards;
+  animation-delay: var(--petalo-retraso, 0s);
+}
+
 /* ─── Accesibilidad: respetar reduce-motion ───────────────────────────────
    Si el usuario pide menos movimiento, todo aparece de inmediato y se
    neutralizan animaciones y transiciones decorativas. */
@@ -106,7 +135,8 @@ body {
   }
 
   /* Los pétalos son puramente decorativos: se ocultan por completo. */
-  .petalo {
+  .petalo,
+  .petalo-modal {
     display: none;
   }
 }

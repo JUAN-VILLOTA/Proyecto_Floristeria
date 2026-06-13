@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import type { Ramo } from "@/data/ramos";
 import { OCASIONES } from "@/config";
@@ -53,6 +53,15 @@ export default function ModalRamo({ ramo, onClose }: ModalRamoProps) {
   const etiquetaOcasion =
     OCASIONES.find((o) => o.id === ramo.ocasion)?.etiqueta ?? ramo.ocasion;
 
+  // Lluvia breve de pétalos al abrir, sobre la foto del ramo (decorativa).
+  const petalosModal = [
+    { left: "12%", size: 9, retraso: "0s", deriva: "18px", opacidad: 0.7 },
+    { left: "30%", size: 7, retraso: "0.4s", deriva: "-14px", opacidad: 0.55 },
+    { left: "48%", size: 11, retraso: "0.15s", deriva: "22px", opacidad: 0.7 },
+    { left: "66%", size: 8, retraso: "0.55s", deriva: "-18px", opacidad: 0.6 },
+    { left: "82%", size: 10, retraso: "0.3s", deriva: "16px", opacidad: 0.65 },
+  ];
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-tinta/60 backdrop-blur-sm"
@@ -89,6 +98,25 @@ export default function ModalRamo({ ramo, onClose }: ModalRamoProps) {
             sizes="(max-width: 640px) 100vw, 512px"
             className="object-cover"
           />
+          {/* Lluvia breve de pétalos al abrir (decorativa) */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+            {petalosModal.map((p, i) => (
+              <span
+                key={i}
+                className="petalo-modal"
+                style={
+                  {
+                    left: p.left,
+                    width: `${p.size}px`,
+                    height: `${p.size}px`,
+                    "--petalo-retraso": p.retraso,
+                    "--petalo-deriva": p.deriva,
+                    "--petalo-opacidad": p.opacidad,
+                  } as CSSProperties
+                }
+              />
+            ))}
+          </div>
           <span className="absolute bottom-3 left-3 rounded-full bg-crema/90 px-3 py-1 text-xs tracking-wide text-piedra">
             {etiquetaOcasion}
           </span>
