@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ESLOGAN } from "@/config";
 import { RAMOS } from "@/data/ramos";
-import RamoCard from "@/components/RamoCard";
+import GrupoRamos from "@/components/GrupoRamos";
 
 const pasos = [
   {
@@ -87,10 +87,8 @@ export default function PaginaInicio() {
           <p className="mx-auto mt-3 max-w-md text-center text-sm text-piedra">
             Una muestra de lo que hacemos, para todos los presupuestos.
           </p>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {destacados.map((ramo) => (
-              <RamoCard key={ramo.id} ramo={ramo} />
-            ))}
+          <div className="mt-12">
+            <GrupoRamos ramos={destacados} />
           </div>
         </div>
       </section>

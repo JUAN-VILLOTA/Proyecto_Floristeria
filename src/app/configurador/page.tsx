@@ -3,7 +3,7 @@
 import { OCASIONES, RANGOS_PRECIO } from "@/config";
 import { useConfigurador } from "@/hooks/useConfigurador";
 import { armarLinkWhatsAppGeneral } from "@/lib/whatsapp";
-import RamoCard from "@/components/RamoCard";
+import GrupoRamos from "@/components/GrupoRamos";
 import BotonWhatsApp from "@/components/BotonWhatsApp";
 
 function TituloPaso({ numero, children }: { numero: number; children: React.ReactNode }) {
@@ -174,10 +174,11 @@ export default function PaginaConfigurador() {
                   te mostramos lo mejor dentro de tu presupuesto y ocasión.
                 </p>
               )}
-              <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                {resultados.map((ramo) => (
-                  <RamoCard key={ramo.id} ramo={ramo} />
-                ))}
+              <div className="mt-10">
+                <GrupoRamos
+                  key={`${rangoId}-${ocasion}-${estilo ?? ""}-${color ?? ""}`}
+                  ramos={resultados}
+                />
               </div>
             </>
           ) : (

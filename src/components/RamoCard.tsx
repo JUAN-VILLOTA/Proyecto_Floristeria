@@ -8,20 +8,44 @@ import { formatearPrecio } from "@/lib/formato";
 import { armarLinkWhatsApp } from "@/lib/whatsapp";
 import BotonWhatsApp from "@/components/BotonWhatsApp";
 
-export default function RamoCard({ ramo }: { ramo: Ramo }) {
+interface RamoCardProps {
+  ramo: Ramo;
+  onVerDetalle?: () => void;
+}
+
+export default function RamoCard({ ramo, onVerDetalle }: RamoCardProps) {
   const [imgError, setImgError] = useState(false);
 
   const etiquetaOcasion =
     OCASIONES.find((o) => o.id === ramo.ocasion)?.etiqueta ?? ramo.ocasion;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow hover:shadow-md">
+    <article
+      className={`group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow hover:shadow-md ${
+        onVerDetalle
+          ? "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acento"
+          : ""
+      }`}
+      onClick={onVerDetalle}
+      role={onVerDetalle ? "button" : undefined}
+      tabIndex={onVerDetalle ? 0 : undefined}
+      onKeyDown={
+        onVerDetalle
+          ? (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onVerDetalle();
+              }
+            }
+          : undefined
+      }
+    >
       <div className="relative aspect-[4/3] overflow-hidden">
         {imgError ? (
           <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-acento-claro">
             <svg viewBox="0 0 24 24" fill="none" className="h-10 w-10 text-acento" aria-hidden="true">
-              <path d="M12 3C9.8 3 8.5 4.8 8.5 6.5c0 1.2.6 2.3 1.5 3C8.2 10.3 7 12 7 14h10c0-2-1.2-3.7-3-4.5.9-.7 1.5-1.8 1.5-3C15.5 4.8 14.2 3 12 3Z" fill="currentColor" opacity=".4"/>
-              <path d="M12 10v11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+              <path d="M12 3C9.8 3 8.5 4.8 8.5 6.5c0 1.2.6 2.3 1.5 3C8.2 10.3 7 12 7 14h10c0-2-1.2-3.7-3-4.5.9-.7 1.5-1.8 1.5-3C15.5 4.8 14.2 3 12 3Z" fill="currentColor" opacity=".4" />
+              <path d="M12 10v11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
             </svg>
             <span className="font-display text-sm text-acento">{ramo.nombre}</span>
           </div>
@@ -48,9 +72,12 @@ export default function RamoCard({ ramo }: { ramo: Ramo }) {
           <p className="text-lg font-medium text-tinta">
             {formatearPrecio(ramo.precio)}
           </p>
-          <BotonWhatsApp href={armarLinkWhatsApp(ramo)} variante="contorno">
-            Pedir
-          </BotonWhatsApp>
+          {/* stopPropagation evita que el clic en WhatsApp abra el modal */}
+          <div onClick={(e) => e.stopPropagation()}>
+            <BotonWhatsApp href={armarLinkWhatsApp(ramo)} variante="contorno">
+              Pedir
+            </BotonWhatsApp>
+          </div>
         </div>
       </div>
     </article>
