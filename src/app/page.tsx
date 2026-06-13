@@ -1,7 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ESLOGAN } from "@/config";
 import { RAMOS } from "@/data/ramos";
 import GrupoRamos from "@/components/GrupoRamos";
+
+// Reemplazar esta ruta cuando haya una foto de hero dedicada
+const IMAGEN_HERO = "/ramos/Ramo_Girasoles.jpg";
 
 const pasos = [
   {
@@ -26,15 +30,25 @@ export default function PaginaInicio() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-gradient-to-b from-marfil/70 to-crema">
-        <div className="mx-auto max-w-6xl px-5 py-24 text-center md:py-36">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-acento">
+      <section className="relative flex min-h-[88vh] items-end overflow-hidden">
+        <Image
+          src={IMAGEN_HERO}
+          alt="Bouquet de flores"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        {/* Overlay degradado: transparente arriba, oscuro abajo para legibilidad */}
+        <div className="absolute inset-0 bg-gradient-to-t from-tinta/80 via-tinta/20 to-transparent" />
+        <div className="relative z-10 w-full px-5 pb-20 text-center md:pb-28">
+          <p className="text-xs font-medium uppercase tracking-[0.3em] text-acento-claro">
             Floristería a la medida
           </p>
-          <h1 className="mx-auto mt-5 max-w-3xl font-display text-5xl leading-tight text-tinta md:text-7xl">
+          <h1 className="mx-auto mt-5 max-w-3xl font-display text-5xl leading-tight text-crema md:text-7xl">
             {ESLOGAN}
           </h1>
-          <p className="mx-auto mt-6 max-w-xl leading-relaxed text-piedra">
+          <p className="mx-auto mt-6 max-w-xl leading-relaxed text-crema/75">
             Sin catálogos infinitos ni precios que asustan: tú nos dices cuánto
             quieres invertir y nosotros te mostramos ramos curados que sí caben
             en tu bolsillo.
@@ -48,7 +62,7 @@ export default function PaginaInicio() {
             </Link>
             <Link
               href="/galeria"
-              className="text-sm tracking-wide text-piedra underline-offset-4 transition-colors hover:text-acento hover:underline"
+              className="text-sm tracking-wide text-crema/75 underline-offset-4 transition-colors hover:text-crema hover:underline"
             >
               Ver la galería
             </Link>
