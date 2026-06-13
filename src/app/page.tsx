@@ -4,6 +4,7 @@ import { ESLOGAN } from "@/config";
 import { RAMOS } from "@/data/ramos";
 import GrupoRamos from "@/components/GrupoRamos";
 import Reveal from "@/components/Reveal";
+import Petalos from "@/components/Petalos";
 
 // Reemplazar esta ruta cuando haya una foto de hero dedicada
 const IMAGEN_HERO = "/ramos/Ramo_Girasoles.jpg";
@@ -42,6 +43,7 @@ export default function PaginaInicio() {
         />
         {/* Overlay degradado: transparente arriba, oscuro abajo para legibilidad */}
         <div className="absolute inset-0 bg-gradient-to-t from-tinta/80 via-tinta/20 to-transparent" />
+        <Petalos />
         <div className="relative z-10 w-full px-5 pb-20 text-center md:pb-28">
           <p className="text-xs font-medium uppercase tracking-[0.3em] text-acento-claro">
             Floristería a la medida

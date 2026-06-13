@@ -52,6 +52,40 @@ body {
   transform: none;
 }
 
+/* ─── Pétalos cayendo ─────────────────────────────────────────────────────
+   Adornan el hero. Solo transform/opacity para que sea fluido. Cada pétalo
+   recibe por estilo inline su posición, tamaño, duración y retraso. */
+@keyframes caer-petalo {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--petalo-opacidad, 0.5);
+  }
+  88% {
+    opacity: var(--petalo-opacidad, 0.5);
+  }
+  100% {
+    transform: translate3d(var(--petalo-deriva, 16px), 96vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+.petalo {
+  position: absolute;
+  top: 0;
+  border-radius: 50% 0 50% 0;
+  background: linear-gradient(
+    135deg,
+    var(--color-acento-claro),
+    var(--color-acento)
+  );
+  will-change: transform, opacity;
+  animation: caer-petalo var(--petalo-duracion, 11s) linear infinite;
+  animation-delay: var(--petalo-retraso, 0s);
+}
+
 /* ─── Accesibilidad: respetar reduce-motion ───────────────────────────────
    Si el usuario pide menos movimiento, todo aparece de inmediato y se
    neutralizan animaciones y transiciones decorativas. */
@@ -69,5 +103,10 @@ body {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  /* Los pétalos son puramente decorativos: se ocultan por completo. */
+  .petalo {
+    display: none;
   }
 }
