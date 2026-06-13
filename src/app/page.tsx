@@ -18,7 +18,7 @@ const pasos = [
   },
 ];
 
-const destacadosIds = ["rosas-docena", "peonias-premium", "centro-eventos"];
+const destacadosIds = ["luz-de-verano", "dulce-tentacion", "circulo-eterno"];
 
 export default function PaginaInicio() {
   const destacados = RAMOS.filter((r) => destacadosIds.includes(r.id));

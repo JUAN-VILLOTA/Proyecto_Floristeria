@@ -26,12 +26,11 @@ export default function RamoCard({ ramo }: { ramo: Ramo }) {
             <span className="font-display text-sm text-acento">{ramo.nombre}</span>
           </div>
         ) : (
-          /* unoptimized: SVGs placeholder; retirar cuando lleguen fotos reales */
           <Image
             src={ramo.imagen}
             alt={`Ramo ${ramo.nombre}`}
             fill
-            unoptimized
+            unoptimized={ramo.imagen.endsWith(".svg")}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
             onError={() => setImgError(true)}

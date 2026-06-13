@@ -13,8 +13,10 @@ export interface Ramo {
   imagen: string;
 }
 
-// Datos de MUESTRA: precios y ramos de ejemplo, se reemplazarán por los reales.
 export const RAMOS: Ramo[] = [
+
+  // ─── Muestras (sin foto real aún) ─────────────────────────────────────────
+
   {
     id: "girasoles-sencillo",
     nombre: "Sol de la Mañana",
@@ -34,16 +36,6 @@ export const RAMOS: Ramo[] = [
     precio: 38_000,
     incluye: "7 tulipanes rosados, envoltura en papel seda blanco y tarjeta escrita a mano.",
     imagen: "/ramos/tulipanes-mini.svg",
-  },
-  {
-    id: "rosas-docena",
-    nombre: "Clásico Escarlata",
-    ocasion: "amor",
-    estilo: "romántico",
-    colores: ["rojo"],
-    precio: 65_000,
-    incluye: "12 rosas rojas de tallo largo, gypsophila, envoltura negra mate y lazo satinado.",
-    imagen: "/ramos/rosas-docena.svg",
   },
   {
     id: "campestre-mixto",
@@ -76,16 +68,6 @@ export const RAMOS: Ramo[] = [
     imagen: "/ramos/peonias-premium.svg",
   },
   {
-    id: "orquideas-elegante",
-    nombre: "Orquídea Imperial",
-    ocasion: "agradecimiento",
-    estilo: "elegante",
-    colores: ["morado", "blanco"],
-    precio: 95_000,
-    incluye: "Orquídea phalaenopsis de dos varas en matera de cerámica blanca con musgo natural.",
-    imagen: "/ramos/orquideas-elegante.svg",
-  },
-  {
     id: "corona-funebre",
     nombre: "Eterno Descanso",
     ocasion: "condolencias",
@@ -114,5 +96,68 @@ export const RAMOS: Ramo[] = [
     precio: 140_000,
     incluye: "Arreglo decorativo para recepción: rosas, clavel verde y velo de novia en jarrón de vidrio.",
     imagen: "/ramos/rincon-eventos.svg",
+  },
+
+  // ─── Productos reales ──────────────────────────────────────────────────────
+
+  {
+    id: "luz-de-verano",
+    nombre: "Luz de Verano",
+    ocasion: "agradecimiento",
+    estilo: "campestre",
+    colores: ["amarillo", "blanco"],
+    precio: 95_000,
+    incluye: "Gran bouquet de girasoles frescos con gypsophila, mariposas decorativas y envoltura satinada blanca.",
+    imagen: "/ramos/Ramo_Girasoles.jpg",
+  },
+  {
+    id: "abrazo-de-rosas",
+    nombre: "Abrazo de Rosas",
+    ocasion: "cumpleanos",
+    estilo: "romántico",
+    colores: ["rosado", "blanco"],
+    precio: 100_000,
+    incluye: "Bouquet de rosas bicolor con gypsophila y mariposas decorativas, envuelto en papel rosado y acompañado de osito de peluche.",
+    imagen: "/ramos/Ramo2.jpg",
+  },
+  {
+    id: "vuelo-rosado",
+    nombre: "Vuelo Rosado",
+    ocasion: "cumpleanos",
+    estilo: "romántico",
+    colores: ["rosado"],
+    precio: 65_000,
+    incluye: "Arreglo en caja redonda rosa con rosas rosadas frescas y dos globos corazón incluidos.",
+    imagen: "/ramos/ramo3.jpg",
+  },
+  {
+    id: "dulce-tentacion",
+    nombre: "Dulce Tentación",
+    ocasion: "amor",
+    estilo: "romántico",
+    colores: ["rosado", "lila", "blanco"],
+    precio: 110_000,
+    incluye: "Bouquet de rosas en tonos rosados y lilas con gypsophila, caja de chocolates Ferrero Rocher en el centro y tarjeta de dedicatoria personalizada.",
+    imagen: "/ramos/Ramo4.jpg",
+  },
+  {
+    id: "corazon-escarlata",
+    nombre: "Corazón Escarlata",
+    ocasion: "amor",
+    estilo: "romántico",
+    colores: ["rojo"],
+    precio: 75_000,
+    incluye: "Arreglo en caja corazón negra con rosas rojas frescas y lazo satinado blanco.",
+    imagen: "/ramos/Ramo6.jpg",
+  },
+  {
+    id: "circulo-eterno",
+    nombre: "Círculo Eterno",
+    ocasion: "cumpleanos",
+    estilo: "romántico",
+    colores: ["rojo", "blanco"],
+    precio: 120_000,
+    incluye: "Gran bouquet redondo de rosas rojas con corona de gypsophila, cinta satinada con tu dedicatoria personalizada y lazo.",
+    imagen: "/ramos/Ramo8.jpg",
   },
 ];
