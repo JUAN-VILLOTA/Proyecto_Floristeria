@@ -1,4 +1,4 @@
-import type { Ocasion } from "@/data/ramos";
+import type { Ocasion } from "@/types";
 
 // ⚠️ PLACEHOLDER: reemplazar por el número real de WhatsApp del negocio,
 // en formato internacional sin "+" ni espacios (ej. "573001234567").

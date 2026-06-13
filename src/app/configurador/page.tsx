@@ -1,12 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import {
-  OCASIONES,
-  RANGOS_PRECIO,
-  type RangoPrecioId,
-} from "@/config";
-import { RAMOS, type Ocasion } from "@/data/ramos";
+import { OCASIONES, RANGOS_PRECIO } from "@/config";
+import { useConfigurador } from "@/hooks/useConfigurador";
 import { armarLinkWhatsAppGeneral } from "@/lib/whatsapp";
 import RamoCard from "@/components/RamoCard";
 import BotonWhatsApp from "@/components/BotonWhatsApp";
@@ -47,46 +42,22 @@ function Chip({
 }
 
 export default function PaginaConfigurador() {
-  const [rangoId, setRangoId] = useState<RangoPrecioId | null>(null);
-  const [ocasion, setOcasion] = useState<Ocasion | null>(null);
-  const [estilo, setEstilo] = useState<string | null>(null);
-  const [color, setColor] = useState<string | null>(null);
-
-  const elegirRango = (id: RangoPrecioId) => {
-    setRangoId(id);
-    setEstilo(null);
-    setColor(null);
-  };
-
-  const elegirOcasion = (id: Ocasion) => {
-    setOcasion(id);
-    setEstilo(null);
-    setColor(null);
-  };
-
-  const rango = RANGOS_PRECIO.find((r) => r.id === rangoId);
-
-  // Ramos que cumplen presupuesto + ocasión (sin filtros opcionales).
-  const base = useMemo(() => {
-    if (!rango || !ocasion) return [];
-    return RAMOS.filter(
-      (r) => r.precio >= rango.min && r.precio <= rango.max && r.ocasion === ocasion
-    );
-  }, [rango, ocasion]);
-
-  const estilosDisponibles = [...new Set(base.map((r) => r.estilo))];
-  const coloresDisponibles = [...new Set(base.flatMap((r) => r.colores))];
-
-  const filtrados = base.filter(
-    (r) =>
-      (!estilo || r.estilo === estilo) && (!color || r.colores.includes(color))
-  );
-
-  // Si el filtro opcional deja muy pocas opciones, lo relajamos pero
-  // mantenemos siempre presupuesto y ocasión.
-  const seRelajoFiltro =
-    filtrados.length < 2 && (estilo !== null || color !== null) && base.length > filtrados.length;
-  const resultados = (seRelajoFiltro ? base : filtrados).slice(0, 4);
+  const {
+    rangoId,
+    ocasion,
+    estilo,
+    color,
+    rango,
+    base,
+    estilosDisponibles,
+    coloresDisponibles,
+    resultados,
+    seRelajoFiltro,
+    elegirRango,
+    elegirOcasion,
+    setEstilo,
+    setColor,
+  } = useConfigurador();
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-16">
@@ -106,6 +77,11 @@ export default function PaginaConfigurador() {
       {/* Paso 1: rango de precio */}
       <section className="mt-16">
         <TituloPaso numero={1}>¿Cuánto quieres invertir?</TituloPaso>
+        {!rangoId && (
+          <p className="mt-2 text-sm italic text-piedra">
+            Empieza aquí — elige el rango que te acomoda.
+          </p>
+        )}
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {RANGOS_PRECIO.map((r) => (
             <button
@@ -147,7 +123,8 @@ export default function PaginaConfigurador() {
       {rangoId && ocasion && base.length > 0 && (
         <section className="mt-14">
           <TituloPaso numero={3}>
-            ¿Algún estilo o color? <span className="text-xl text-piedra">(opcional)</span>
+            ¿Algún estilo o color?{" "}
+            <span className="text-xl text-piedra">(opcional)</span>
           </TituloPaso>
           <div className="mt-6 space-y-4">
             <div className="flex flex-wrap items-center gap-3">

@@ -1,9 +1,6 @@
-export type Ocasion =
-  | "amor"
-  | "cumpleanos"
-  | "condolencias"
-  | "agradecimiento"
-  | "eventos";
+import type { Ocasion } from "@/types";
+
+export type { Ocasion };
 
 export interface Ramo {
   id: string;
