@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
 import type { Ramo } from "@/data/ramos";
 import { OCASIONES } from "@/config";
 import { formatearPrecio } from "@/lib/formato";
@@ -5,18 +9,34 @@ import { armarLinkWhatsApp } from "@/lib/whatsapp";
 import BotonWhatsApp from "@/components/BotonWhatsApp";
 
 export default function RamoCard({ ramo }: { ramo: Ramo }) {
+  const [imgError, setImgError] = useState(false);
+
   const etiquetaOcasion =
     OCASIONES.find((o) => o.id === ramo.ocasion)?.etiqueta ?? ramo.ocasion;
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow hover:shadow-md">
       <div className="relative aspect-[4/3] overflow-hidden">
-        {/* Placeholders SVG locales; con fotos reales se podrá migrar a next/image */}
-        <img
-          src={ramo.imagen}
-          alt={`Ramo ${ramo.nombre}`}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
+        {imgError ? (
+          <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-acento-claro">
+            <svg viewBox="0 0 24 24" fill="none" className="h-10 w-10 text-acento" aria-hidden="true">
+              <path d="M12 3C9.8 3 8.5 4.8 8.5 6.5c0 1.2.6 2.3 1.5 3C8.2 10.3 7 12 7 14h10c0-2-1.2-3.7-3-4.5.9-.7 1.5-1.8 1.5-3C15.5 4.8 14.2 3 12 3Z" fill="currentColor" opacity=".4"/>
+              <path d="M12 10v11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+            </svg>
+            <span className="font-display text-sm text-acento">{ramo.nombre}</span>
+          </div>
+        ) : (
+          /* unoptimized: SVGs placeholder; retirar cuando lleguen fotos reales */
+          <Image
+            src={ramo.imagen}
+            alt={`Ramo ${ramo.nombre}`}
+            fill
+            unoptimized
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            onError={() => setImgError(true)}
+          />
+        )}
         <span className="absolute left-3 top-3 rounded-full bg-crema/90 px-3 py-1 text-xs tracking-wide text-piedra">
           {etiquetaOcasion}
         </span>
