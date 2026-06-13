@@ -21,7 +21,7 @@ export default function RamoCard({ ramo, onVerDetalle }: RamoCardProps) {
 
   return (
     <article
-      className={`group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow hover:shadow-md ${
+      className={`group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl ${
         onVerDetalle
           ? "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acento"
           : ""
@@ -56,17 +56,21 @@ export default function RamoCard({ ramo, onVerDetalle }: RamoCardProps) {
             fill
             unoptimized={ramo.imagen.endsWith(".svg")}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.07]"
             onError={() => setImgError(true)}
           />
         )}
-        <span className="absolute left-3 top-3 rounded-full bg-crema/90 px-3 py-1 text-xs tracking-wide text-piedra">
+        {/* Velo cálido que aflora al pasar el cursor, da profundidad sin tapar */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-tinta/25 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+        <span className="absolute left-3 top-3 rounded-full bg-crema/90 px-3 py-1 text-xs tracking-wide text-piedra transition-transform duration-300 ease-out group-hover:-translate-y-0.5">
           {etiquetaOcasion}
         </span>
       </div>
 
       <div className="flex flex-1 flex-col gap-2 p-5">
-        <h3 className="font-display text-2xl text-tinta">{ramo.nombre}</h3>
+        <h3 className="font-display text-2xl text-tinta transition-colors duration-300 group-hover:text-acento">
+          {ramo.nombre}
+        </h3>
         <p className="flex-1 text-sm leading-relaxed text-piedra">{ramo.incluye}</p>
         <div className="mt-2 flex items-center justify-between gap-3">
           <p className="text-lg font-medium text-tinta">
