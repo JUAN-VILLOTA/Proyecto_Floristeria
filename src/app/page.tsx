@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ESLOGAN } from "@/config";
 import { RAMOS } from "@/data/ramos";
 import GrupoRamos from "@/components/GrupoRamos";
+import Reveal from "@/components/Reveal";
 
 // Reemplazar esta ruta cuando haya una foto de hero dedicada
 const IMAGEN_HERO = "/ramos/Ramo_Girasoles.jpg";
@@ -71,7 +72,7 @@ export default function PaginaInicio() {
       </section>
 
       {/* Cómo funciona */}
-      <section className="mx-auto max-w-6xl px-5 py-20">
+      <Reveal as="section" className="mx-auto max-w-6xl px-5 py-20">
         <h2 className="text-center font-display text-4xl text-tinta">
           Así de simple
         </h2>
@@ -90,10 +91,10 @@ export default function PaginaInicio() {
             </div>
           ))}
         </div>
-      </section>
+      </Reveal>
 
       {/* Destacados */}
-      <section className="bg-marfil/50 py-20">
+      <Reveal as="section" className="bg-marfil/50 py-20">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="text-center font-display text-4xl text-tinta">
             Algunos de nuestros ramos
@@ -105,10 +106,10 @@ export default function PaginaInicio() {
             <GrupoRamos ramos={destacados} />
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Banner eventos */}
-      <section className="mx-auto max-w-6xl px-5 py-20">
+      <Reveal as="section" className="mx-auto max-w-6xl px-5 py-20">
         <div className="rounded-3xl bg-tinta px-8 py-16 text-center text-crema md:px-16">
           <p className="text-xs font-medium uppercase tracking-[0.3em] text-acento-claro">
             Línea premium
@@ -123,7 +124,7 @@ export default function PaginaInicio() {
             Conocer la línea de eventos
           </Link>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

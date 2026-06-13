@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import { NOMBRE_NEGOCIO } from "@/config";
+import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: `Nuestra historia — ${NOMBRE_NEGOCIO}`,
@@ -65,7 +66,7 @@ export default function PaginaHistoria() {
       </section>
 
       {/* El lenguaje de las flores */}
-      <section className="bg-marfil/40 py-20">
+      <Reveal as="section" className="bg-marfil/40 py-20">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="text-center font-display text-4xl text-tinta">
             El lenguaje de las flores
@@ -103,7 +104,7 @@ export default function PaginaHistoria() {
             ))}
           </div>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

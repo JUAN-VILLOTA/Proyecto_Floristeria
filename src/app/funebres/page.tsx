@@ -4,6 +4,7 @@ import { RAMOS } from "@/data/ramos";
 import { armarLinkWhatsAppGeneral } from "@/lib/whatsapp";
 import RamoFunebre from "@/components/RamoFunebre";
 import BotonWhatsApp from "@/components/BotonWhatsApp";
+import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: `Arreglos fúnebres — ${NOMBRE_NEGOCIO}`,
@@ -32,7 +33,7 @@ export default function PaginaFunebres() {
       </section>
 
       {/* Arreglos */}
-      <section className="mx-auto max-w-4xl px-5 pb-20">
+      <Reveal as="section" className="mx-auto max-w-4xl px-5 pb-20">
         <div className="grid gap-8 sm:grid-cols-2">
           {ramos.map((ramo) => (
             <RamoFunebre key={ramo.id} ramo={ramo} />
@@ -58,7 +59,7 @@ export default function PaginaFunebres() {
             </BotonWhatsApp>
           </div>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }
