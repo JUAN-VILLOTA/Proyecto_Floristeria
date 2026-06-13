@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta sobria: neutros cálidos + un acento terracota */
+  --color-crema: #faf7f2;
+  --color-marfil: #f1ebe1;
+  --color-tinta: #2d2a26;
+  --color-piedra: #6b655c;
+  --color-acento: #8c5a4f;
+  --color-acento-oscuro: #6f463d;
+  --color-acento-claro: #e7d8d2;
+  --color-oliva: #7a8450;
+}
+
+@theme inline {
+  --font-display: var(--font-cormorant);
+  --font-body: var(--font-inter);
+}
+
+body {
+  background-color: var(--color-crema);
+  color: var(--color-tinta);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}

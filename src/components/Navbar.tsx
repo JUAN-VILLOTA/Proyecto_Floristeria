@@ -1,0 +1,75 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { NOMBRE_NEGOCIO } from "@/config";
+
+const enlaces = [
+  { href: "/", etiqueta: "Inicio" },
+  { href: "/configurador", etiqueta: "Configurador" },
+  { href: "/galeria", etiqueta: "Galería" },
+  { href: "/eventos", etiqueta: "Eventos" },
+  { href: "/historia", etiqueta: "Historia" },
+];
+
+export default function Navbar() {
+  const [abierto, setAbierto] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-marfil bg-crema/90 backdrop-blur">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+        <Link
+          href="/"
+          className="font-display text-2xl tracking-wide text-tinta"
+          onClick={() => setAbierto(false)}
+        >
+          {NOMBRE_NEGOCIO}
+        </Link>
+
+        <ul className="hidden items-center gap-8 md:flex">
+          {enlaces.map((enlace) => (
+            <li key={enlace.href}>
+              <Link
+                href={enlace.href}
+                className="text-sm tracking-wide text-piedra transition-colors hover:text-acento"
+              >
+                {enlace.etiqueta}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <button
+          type="button"
+          aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={abierto}
+          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
+          onClick={() => setAbierto((v) => !v)}
+        >
+          <span
+            className={`h-px w-6 bg-tinta transition-transform ${abierto ? "translate-y-[3.5px] rotate-45" : ""}`}
+          />
+          <span
+            className={`h-px w-6 bg-tinta transition-transform ${abierto ? "-translate-y-[3.5px] -rotate-45" : ""}`}
+          />
+        </button>
+      </nav>
+
+      {abierto && (
+        <ul className="border-t border-marfil px-5 pb-5 md:hidden">
+          {enlaces.map((enlace) => (
+            <li key={enlace.href}>
+              <Link
+                href={enlace.href}
+                className="block py-3 text-sm tracking-wide text-piedra transition-colors hover:text-acento"
+                onClick={() => setAbierto(false)}
+              >
+                {enlace.etiqueta}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </header>
+  );
+}
