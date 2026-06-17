@@ -22,7 +22,7 @@ export default function PaginaFunebres() {
         <p className="text-xs font-medium uppercase tracking-[0.3em] text-piedra">
           Arreglos fúnebres
         </p>
-        <h1 className="mt-4 font-display text-5xl leading-tight text-tinta">
+        <h1 className="mt-4 font-display text-5xl leading-tight tracking-tight text-tinta">
           Con respeto y dedicación
         </h1>
         <p className="mx-auto mt-5 max-w-lg leading-relaxed text-piedra">
