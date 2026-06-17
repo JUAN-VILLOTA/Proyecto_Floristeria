@@ -1,13 +1,13 @@
-import PaginaEnConstruccion from "@/components/PaginaEnConstruccion";
+import type { Metadata } from "next";
+import { NOMBRE_NEGOCIO } from "@/config";
+import GaleriaCliente from "@/components/GaleriaCliente";
 
-export const metadata = { title: "Galería" };
+export const metadata: Metadata = {
+  title: `Galería — ${NOMBRE_NEGOCIO}`,
+  description:
+    "Catálogo curado de ramos y arreglos, filtrable por ocasión, estilo y color. Pedidos por WhatsApp.",
+};
 
 export default function PaginaGaleria() {
-  return (
-    <PaginaEnConstruccion
-      etiqueta="Galería"
-      titulo="Un catálogo curado, por ocasión y estilo"
-      descripcion="Aquí podrás recorrer todos nuestros ramos, filtrados por ocasión, estilo y color."
-    />
-  );
+  return <GaleriaCliente />;
 }
