@@ -73,7 +73,7 @@ export default function ModalRamo({ ramo, onClose }: ModalRamoProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-titulo"
-        className="relative w-full max-w-lg overflow-hidden rounded-3xl bg-crema shadow-2xl animate-[fade-up_0.3s_ease-out]"
+        className="relative w-full max-w-lg overflow-hidden rounded-card bg-crema shadow-card-hover animate-[fade-up_0.3s_ease-out]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Botón cerrar */}
@@ -81,7 +81,7 @@ export default function ModalRamo({ ramo, onClose }: ModalRamoProps) {
           type="button"
           onClick={onClose}
           aria-label="Cerrar"
-          className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-crema/80 text-tinta backdrop-blur-sm transition-colors hover:bg-crema"
+          className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-pildora bg-crema/80 text-tinta backdrop-blur-sm transition-colors hover:bg-crema"
         >
           <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -117,7 +117,7 @@ export default function ModalRamo({ ramo, onClose }: ModalRamoProps) {
               />
             ))}
           </div>
-          <span className="absolute bottom-3 left-3 rounded-full bg-crema/90 px-3 py-1 text-xs tracking-wide text-piedra">
+          <span className="absolute bottom-3 left-3 rounded-pildora bg-crema/90 px-3 py-1 text-xs tracking-wide text-piedra">
             {etiquetaOcasion}
           </span>
         </div>

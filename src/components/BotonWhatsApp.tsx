@@ -20,7 +20,7 @@ export default function BotonWhatsApp({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium tracking-wide transition-colors ${estilos}`}
+      className={`inline-flex items-center gap-2 rounded-pildora px-5 py-2.5 text-sm font-medium tracking-wide transition-colors ${estilos}`}
     >
       <svg
         viewBox="0 0 24 24"

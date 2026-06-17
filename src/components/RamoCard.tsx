@@ -21,7 +21,7 @@ export default function RamoCard({ ramo, onVerDetalle }: RamoCardProps) {
 
   return (
     <article
-      className={`group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl ${
+      className={`group flex flex-col overflow-hidden rounded-card bg-white shadow-card transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-card-hover ${
         onVerDetalle
           ? "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acento"
           : ""
@@ -62,7 +62,7 @@ export default function RamoCard({ ramo, onVerDetalle }: RamoCardProps) {
         )}
         {/* Velo cálido que aflora al pasar el cursor, da profundidad sin tapar */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-tinta/25 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-        <span className="absolute left-3 top-3 rounded-full bg-crema/90 px-3 py-1 text-xs tracking-wide text-piedra transition-transform duration-300 ease-out group-hover:-translate-y-0.5">
+        <span className="absolute left-3 top-3 rounded-pildora bg-crema/90 px-3 py-1 text-xs tracking-wide text-piedra transition-transform duration-300 ease-out group-hover:-translate-y-0.5">
           {etiquetaOcasion}
         </span>
       </div>

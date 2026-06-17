@@ -18,7 +18,7 @@ export default function NotFound() {
       <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
         <Link
           href="/configurador"
-          className="rounded-full bg-acento px-8 py-3.5 text-sm font-medium tracking-wide text-crema transition-colors hover:bg-acento-oscuro"
+          className="rounded-pildora bg-acento px-8 py-3.5 text-sm font-medium tracking-wide text-crema transition-colors hover:bg-acento-oscuro"
         >
           Armar mi ramo
         </Link>

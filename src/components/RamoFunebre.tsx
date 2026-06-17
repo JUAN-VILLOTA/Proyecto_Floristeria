@@ -9,7 +9,7 @@ export default function RamoFunebre({ ramo }: { ramo: Ramo }) {
   );
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-piedra/15 bg-white shadow-sm">
+    <article className="flex flex-col overflow-hidden rounded-card border border-piedra/15 bg-white shadow-card">
       <div className="relative aspect-[4/3] overflow-hidden">
         <Image
           src={ramo.imagen}
