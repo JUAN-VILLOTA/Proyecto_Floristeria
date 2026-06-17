@@ -1,15 +1,41 @@
 @import "tailwindcss";
 
 @theme {
-  /* Paleta sobria: neutros cálidos + un acento terracota */
-  --color-crema: #faf7f2;
-  --color-marfil: #f1ebe1;
-  --color-tinta: #2d2a26;
-  --color-piedra: #6b655c;
-  --color-acento: #8c5a4f;
-  --color-acento-oscuro: #6f463d;
+  /* ─── Dirección "Herbario editorial" ──────────────────────────────────────
+     Neutros cálidos de papel + salvia botánica como acento fresco protagonista
+     + terracota cálida reservada para acciones (CTAs). */
+
+  /* Neutros (papel de herbario) */
+  --color-crema: #f7f3ec;
+  --color-marfil: #ede5d8;
+  --color-tinta: #26231e;
+  --color-piedra: #6b645a;
+
+  /* Acento botánico — salvia (frescura, fondos, detalles editoriales) */
+  --color-salvia: #7c8456;
+  --color-salvia-claro: #9aa06f;
+  --color-salvia-suave: #e6e8da;
+
+  /* Acción — terracota cálida, reservada para CTAs y estados activos */
+  --color-acento: #a8654f;
+  --color-acento-oscuro: #8a503d;
   --color-acento-claro: #e7d8d2;
-  --color-oliva: #7a8450;
+
+  /* Lenguaje oscuro premium — solo sección Eventos (Dirección B) */
+  --color-noche: #1b201c;
+  --color-noche-superficie: #252b25;
+  --color-noche-texto: #ece7dc;
+  --color-noche-tenue: #a7ad9e;
+  --color-oro: #c2a878;
+
+  /* Radios intencionales: rectos en bloques editoriales, suaves en producto */
+  --radius-card: 12px;
+  --radius-pildora: 9999px;
+
+  /* Sombras de producto — sutiles, cálidas, nunca duras */
+  --shadow-card:
+    0 1px 2px rgba(38, 35, 30, 0.04), 0 10px 30px -16px rgba(38, 35, 30, 0.18);
+  --shadow-card-hover: 0 18px 40px -18px rgba(38, 35, 30, 0.28);
 }
 
 @theme inline {
