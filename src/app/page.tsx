@@ -31,8 +31,8 @@ export default function PaginaInicio() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative flex min-h-[88vh] items-end overflow-hidden">
+      {/* Hero — composición editorial, contenido anclado abajo-izquierda */}
+      <section className="relative flex min-h-[92vh] items-end overflow-hidden">
         <Image
           src={IMAGEN_HERO}
           alt="Bouquet de flores"
@@ -41,90 +41,130 @@ export default function PaginaInicio() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        {/* Overlay degradado: transparente arriba, oscuro abajo para legibilidad */}
-        <div className="absolute inset-0 bg-gradient-to-t from-tinta/80 via-tinta/20 to-transparent" />
+        {/* Overlay diagonal: más denso en la esquina del texto para legibilidad */}
+        <div className="absolute inset-0 bg-gradient-to-tr from-tinta/85 via-tinta/40 to-transparent" />
         <Petalos />
-        <div className="relative z-10 w-full px-5 pb-20 text-center md:pb-28">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-acento-claro">
-            Floristería a la medida
-          </p>
-          <h1 className="mx-auto mt-5 max-w-3xl font-display text-5xl leading-tight text-crema md:text-7xl">
-            {ESLOGAN}
-          </h1>
-          <p className="mx-auto mt-6 max-w-xl leading-relaxed text-crema/75">
-            Sin catálogos infinitos ni precios que asustan: tú nos dices cuánto
-            quieres invertir y nosotros te mostramos ramos curados que sí caben
-            en tu bolsillo.
-          </p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link
-              href="/configurador"
-              className="rounded-full bg-acento px-8 py-3.5 text-sm font-medium tracking-wide text-crema transition-colors hover:bg-acento-oscuro"
-            >
-              Armar mi ramo según mi presupuesto
-            </Link>
-            <Link
-              href="/galeria"
-              className="text-sm tracking-wide text-crema/75 underline-offset-4 transition-colors hover:text-crema hover:underline"
-            >
-              Ver la galería
-            </Link>
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-20 md:pb-28">
+          <div className="max-w-2xl">
+            <p className="text-xs font-medium uppercase tracking-[0.32em] text-acento-claro">
+              Floristería a la medida
+            </p>
+            <h1 className="mt-5 font-display text-5xl leading-[1.05] tracking-tight text-crema md:text-7xl">
+              {ESLOGAN}
+            </h1>
+            <p className="mt-6 max-w-lg leading-relaxed text-crema/75">
+              Sin catálogos infinitos ni precios que asustan: tú nos dices cuánto
+              quieres invertir y nosotros te mostramos ramos curados que sí caben
+              en tu bolsillo.
+            </p>
+            <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+              <Link
+                href="/configurador"
+                className="rounded-pildora bg-acento px-8 py-3.5 text-sm font-medium tracking-wide text-crema transition-colors hover:bg-acento-oscuro"
+              >
+                Armar mi ramo según mi presupuesto
+              </Link>
+              <Link
+                href="/galeria"
+                className="text-sm tracking-wide text-crema/75 underline-offset-4 transition-colors hover:text-crema hover:underline"
+              >
+                Ver la galería
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Cómo funciona */}
-      <Reveal as="section" className="mx-auto max-w-6xl px-5 py-20">
-        <h2 className="text-center font-display text-4xl text-tinta">
-          Así de simple
-        </h2>
-        <div className="mt-12 grid gap-10 md:grid-cols-3">
-          {pasos.map((paso, i) => (
-            <div key={paso.titulo} className="text-center">
-              <p className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-acento font-display text-xl text-acento">
-                {i + 1}
-              </p>
-              <h3 className="mt-4 font-display text-2xl text-tinta">
-                {paso.titulo}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-piedra">
-                {paso.detalle}
-              </p>
-            </div>
-          ))}
+      {/* Cómo funciona — secuencia editorial asimétrica, sin tarjetas-ícono */}
+      <Reveal as="section" className="mx-auto max-w-6xl px-5 py-24 md:py-28">
+        <div className="grid gap-12 md:grid-cols-[0.85fr_1.15fr] md:gap-20">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[0.32em] text-salvia">
+              Cómo funciona
+            </p>
+            <h2 className="mt-4 font-display text-4xl leading-tight tracking-tight text-tinta md:text-5xl">
+              Así de simple
+            </h2>
+            <p className="mt-5 max-w-sm leading-relaxed text-piedra">
+              Tres pasos, sin abrumarte con opciones. La idea es guiarte hasta el
+              ramo correcto, no perderte en un catálogo.
+            </p>
+          </div>
+          <ol>
+            {pasos.map((paso, i) => (
+              <li
+                key={paso.titulo}
+                className="flex gap-6 border-t border-marfil py-6 first:border-t-0 first:pt-0"
+              >
+                <span className="font-display text-4xl leading-none text-salvia-claro">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3 className="font-display text-2xl text-tinta">
+                    {paso.titulo}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-piedra">
+                    {paso.detalle}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </Reveal>
 
       {/* Destacados */}
-      <Reveal as="section" className="bg-marfil/50 py-20">
+      <Reveal as="section" className="bg-salvia-suave/40 py-24 md:py-28">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="text-center font-display text-4xl text-tinta">
-            Algunos de nuestros ramos
-          </h2>
-          <p className="mx-auto mt-3 max-w-md text-center text-sm text-piedra">
-            Una muestra de lo que hacemos, para todos los presupuestos.
-          </p>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-[0.32em] text-salvia">
+                Una muestra
+              </p>
+              <h2 className="mt-4 font-display text-4xl tracking-tight text-tinta md:text-5xl">
+                Algunos de nuestros ramos
+              </h2>
+            </div>
+            <Link
+              href="/galeria"
+              className="hidden text-sm tracking-wide text-acento underline-offset-4 transition-colors hover:underline md:inline-block"
+            >
+              Ver toda la galería →
+            </Link>
+          </div>
           <div className="mt-12">
             <GrupoRamos ramos={destacados} />
           </div>
+          <Link
+            href="/galeria"
+            className="mt-8 inline-block text-sm tracking-wide text-acento underline-offset-4 transition-colors hover:underline md:hidden"
+          >
+            Ver toda la galería →
+          </Link>
         </div>
       </Reveal>
 
-      {/* Banner eventos */}
-      <Reveal as="section" className="mx-auto max-w-6xl px-5 py-20">
-        <div className="rounded-3xl bg-tinta px-8 py-16 text-center text-crema md:px-16">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-acento-claro">
-            Línea premium
-          </p>
-          <h2 className="mx-auto mt-4 max-w-2xl font-display text-4xl leading-snug md:text-5xl">
-            Bodas, celebraciones y eventos que merecen flores inolvidables
-          </h2>
-          <Link
-            href="/eventos"
-            className="mt-8 inline-block rounded-full border border-crema/40 px-8 py-3.5 text-sm tracking-wide transition-colors hover:border-crema hover:bg-crema hover:text-tinta"
-          >
-            Conocer la línea de eventos
-          </Link>
+      {/* Banner eventos — anticipo del lenguaje oscuro premium */}
+      <Reveal as="section" className="mx-auto max-w-6xl px-5 py-24 md:py-28">
+        <div className="relative overflow-hidden rounded-card bg-noche px-8 py-16 text-noche-texto md:px-16 md:py-20">
+          <div className="max-w-2xl">
+            <p className="text-xs font-medium uppercase tracking-[0.32em] text-oro">
+              Línea premium
+            </p>
+            <h2 className="mt-4 font-display text-4xl leading-snug tracking-tight md:text-5xl">
+              Bodas, celebraciones y eventos que merecen flores inolvidables
+            </h2>
+            <p className="mt-5 max-w-md leading-relaxed text-noche-tenue">
+              Arreglos de gran formato diseñados a la medida de cada espacio,
+              con la atención que un día importante merece.
+            </p>
+            <Link
+              href="/eventos"
+              className="mt-9 inline-block rounded-pildora border border-oro/50 px-8 py-3.5 text-sm tracking-wide text-oro transition-colors hover:bg-oro hover:text-noche"
+            >
+              Conocer la línea de eventos
+            </Link>
+          </div>
         </div>
       </Reveal>
     </>
